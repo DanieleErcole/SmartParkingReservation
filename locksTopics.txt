@@ -1,0 +1,30 @@
+/up_link/heartbeat
+    - msg.id -> id del lock
+
+/down_link/heartbeat
+    - msg.id -> sempre uguale a -1 mandato dal gateway
+
+/{LOCK_ID}/up_link
+    - msg.id -> id del lock che manda lo stato
+    - msg.status -> nuovo stato del lock
+
+/{LOCK_ID}/down_link
+    - msg.status -> nuovo stato del lock
+
+/{LOCK_ID}/down_link_ack -> il lock manda al gateway in questo caso
+    - msg.id -> id del lock che conferma il comando
+
+/{GATEWAY_ID}/heartbeat -> aspetto un tot di tempo mando il messaggio
+    - msg.timestamp -> timestamp dell'heartbeat (UNIX time)
+    - msg.locks -> array degli id dei lock che hanno effettuato un heartbeat
+
+/{GATEWAY_ID}/up_link
+    - msg.lock -> id del lock
+    - msg.status -> nuovo stato del lock
+
+/{GATEWAY_ID}/down_link
+    - msg.lock -> id del lock
+    - msg.status -> nuovo stato del lock
+
+/{GATEWAY_ID}/down_link_ack -> in questo caso il gateway manda alla IOT platform
+    - msg.lock -> id del lock che conferma il comando

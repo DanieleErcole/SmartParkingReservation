@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/map.css">
+    <script src="https://kit.fontawesome.com/6de3b8484d.js" crossorigin="anonymous"></script>
+
+    <title>Map - Smart Parking</title>
+  </head>
+
+  <body>
+    <nav class="relative flex flex-row bg-white w-full px-8 h-[62px] border-b-2 border-gray-300">
+        <header class="flex items-center"><h1 class="title-font text-xl">Smart Parking</h1></header>
+        <div class="md:flex flex-row h-full ml-20 hidden">
+            <a href="../pages/map.html" class="nav-link base-font">Map</a>
+            <a href="../pages/reservations.html" class="nav-link base-font">Reservations</a>
+        </div>
+
+        <div class="flex-row align-middle ml-auto text-sm base-font md:flex hidden">
+            <span id="user" class="flex items-center mr-4"></span>
+            <button id="logout" class="logout py-2 outline-0 duration-150 cursor-pointer text-zinc-600 hover:text-emerald-500">Logout</button>
+        </div>
+
+        <div class="absolute bg-white border-2 rounded-bl-lg border-gray-300 border-t-0 right-0 top-[60px] py-3 pt-0 flex flex-col z-40 hidden">
+            <a href="../pages/map.html" class="px-7 py-3 text-zinc-600 text-sm duration-150 hover:text-emerald-500">Map</a>
+            <a href="../pages/reservations.html" class="px-7 py-3 text-zinc-600 text-sm duration-150 hover:text-emerald-500">Reservations</a>
+            <button id="logout" class="logout px-7 py-3 text-sm outline-0 duration-150 cursor-pointer text-zinc-600 text-left hover:text-amber-500">Logout</button>
+        </div>
+
+        <button id="menu-toggle" class="absolute right-2 h-full flex md:hidden px-6 items-center text-zinc-600 cursor-pointer"><i class="fas fa-bars"></i></button>
+    </nav>
+    <div id="map-container" class="relative">
+        <div id="map" class="w-full h-full z-0"></div>
+
+        <div id="bottom-overlay" class="pointer-events-none absolute bottom-0 w-full h-fit md:h-64 px-4 md:px-10 py-5 layer2000">
+        </div>
+    </div>
+    <script type="module" src="../js/navbar.js"></script>
+    <script type="module" src="../js/main.js"></script>
+  </body>
+
+</html>

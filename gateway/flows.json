@@ -1,0 +1,677 @@
+[
+    {
+        "id": "3b3aadb3e8c5a3d7",
+        "type": "tab",
+        "label": "Heartbeat",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b1bb3c14f652bb93",
+        "type": "tab",
+        "label": "Status",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "a4f9146b0ef61071",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "${BROKER_URL}",
+        "port": "1883",
+        "tls": "",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "da929e315bae89fd",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "platform-mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "6a8c5e762ac7f735",
+        "type": "mqtt out",
+        "z": "3b3aadb3e8c5a3d7",
+        "name": "Publish heartbeat to platform",
+        "topic": "",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "da929e315bae89fd",
+        "x": 940,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "db29edeb93818640",
+        "type": "inject",
+        "z": "3b3aadb3e8c5a3d7",
+        "name": "",
+        "props": [
+            {
+                "p": "payload.id",
+                "v": "-1",
+                "vt": "num"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 190,
+        "y": 180,
+        "wires": [
+            [
+                "3703f42b417c6e49",
+                "07d1e96cd2b1c6b2"
+            ]
+        ]
+    },
+    {
+        "id": "466d6f3476ee3aa8",
+        "type": "mqtt in",
+        "z": "3b3aadb3e8c5a3d7",
+        "name": "Listen to heartbeats",
+        "topic": "/up_link/heartbeat",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "a4f9146b0ef61071",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 320,
+        "wires": [
+            [
+                "60a980c0c347edca"
+            ]
+        ]
+    },
+    {
+        "id": "66248a0bc9300e5c",
+        "type": "mqtt out",
+        "z": "3b3aadb3e8c5a3d7",
+        "name": "Request locks heartbeats",
+        "topic": "/down_link/heartbeat",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "a4f9146b0ef61071",
+        "x": 650,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "07d1e96cd2b1c6b2",
+        "type": "delay",
+        "z": "3b3aadb3e8c5a3d7",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "10",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": true,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 380,
+        "y": 240,
+        "wires": [
+            [
+                "e2ba4e4fa0e5159c"
+            ]
+        ]
+    },
+    {
+        "id": "3c97e44f00adcd6b",
+        "type": "debug",
+        "z": "3b3aadb3e8c5a3d7",
+        "name": "Lock heartbeats",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "e2ba4e4fa0e5159c",
+        "type": "change",
+        "z": "3b3aadb3e8c5a3d7",
+        "name": "Prepare heartbeat msg",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload.timestamp",
+                "pt": "msg",
+                "to": "",
+                "tot": "date"
+            },
+            {
+                "t": "set",
+                "p": "payload.locks",
+                "pt": "msg",
+                "to": "locks",
+                "tot": "flow",
+                "dc": true
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "\"/\" & $env('DEVICE_ID') & \"/heartbeat\"",
+                "tot": "jsonata"
+            },
+            {
+                "t": "delete",
+                "p": "payload.id",
+                "pt": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 620,
+        "y": 240,
+        "wires": [
+            [
+                "6a8c5e762ac7f735",
+                "c46e226d9df8fade"
+            ]
+        ]
+    },
+    {
+        "id": "60a980c0c347edca",
+        "type": "function",
+        "z": "3b3aadb3e8c5a3d7",
+        "name": "Add lock status",
+        "func": "let locks = flow.get(\"locks\");\n\nlocks.push(msg.payload.id);\n\nflow.set(\"locks\", locks);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 320,
+        "wires": [
+            [
+                "3c97e44f00adcd6b"
+            ]
+        ]
+    },
+    {
+        "id": "c46e226d9df8fade",
+        "type": "debug",
+        "z": "3b3aadb3e8c5a3d7",
+        "name": "Publish heartbeat",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 910,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "19bf216e1193debd",
+        "type": "catch",
+        "z": "3b3aadb3e8c5a3d7",
+        "name": "",
+        "scope": null,
+        "uncaught": false,
+        "x": 180,
+        "y": 400,
+        "wires": [
+            [
+                "49159012a556fdd7"
+            ]
+        ]
+    },
+    {
+        "id": "49159012a556fdd7",
+        "type": "debug",
+        "z": "3b3aadb3e8c5a3d7",
+        "name": "Errors",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "error",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 370,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "bad0926d3897b1da",
+        "type": "debug",
+        "z": "3b3aadb3e8c5a3d7",
+        "name": "Heartbeats requests",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "3703f42b417c6e49",
+        "type": "function",
+        "z": "3b3aadb3e8c5a3d7",
+        "name": "Init status obj",
+        "func": "flow.set(\"locks\", [])\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 180,
+        "wires": [
+            [
+                "bad0926d3897b1da",
+                "66248a0bc9300e5c"
+            ]
+        ]
+    },
+    {
+        "id": "a30c423b3a38aa4e",
+        "type": "mqtt in",
+        "z": "b1bb3c14f652bb93",
+        "name": "Listen lock status",
+        "topic": "/+/up_link",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "a4f9146b0ef61071",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 200,
+        "wires": [
+            [
+                "79383adb5345b0bc",
+                "3c013e671d040442"
+            ]
+        ]
+    },
+    {
+        "id": "200dbb498fb2025e",
+        "type": "mqtt out",
+        "z": "b1bb3c14f652bb93",
+        "name": "Forward status change",
+        "topic": "",
+        "qos": "2",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "da929e315bae89fd",
+        "x": 680,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "79383adb5345b0bc",
+        "type": "change",
+        "z": "b1bb3c14f652bb93",
+        "name": "",
+        "rules": [
+            {
+                "t": "move",
+                "p": "payload.id",
+                "pt": "msg",
+                "to": "payload.lock",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "\"/\" & $env('DEVICE_ID') & \"/up_link\"",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 420,
+        "y": 200,
+        "wires": [
+            [
+                "200dbb498fb2025e"
+            ]
+        ]
+    },
+    {
+        "id": "595bc41865df3eba",
+        "type": "mqtt in",
+        "z": "b1bb3c14f652bb93",
+        "name": "Listen for status commands",
+        "topic": "",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "da929e315bae89fd",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 1,
+        "x": 400,
+        "y": 340,
+        "wires": [
+            [
+                "77c8375138031e7a",
+                "a286712a40786b04"
+            ]
+        ]
+    },
+    {
+        "id": "a286712a40786b04",
+        "type": "change",
+        "z": "b1bb3c14f652bb93",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "\"/\" & payload.lock & \"/down_link\"",
+                "tot": "jsonata"
+            },
+            {
+                "t": "delete",
+                "p": "payload.lock",
+                "pt": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 680,
+        "y": 340,
+        "wires": [
+            [
+                "2fd646032fe88c7c",
+                "71f576d34fad21f6"
+            ]
+        ]
+    },
+    {
+        "id": "2fd646032fe88c7c",
+        "type": "mqtt out",
+        "z": "b1bb3c14f652bb93",
+        "name": "Set lock status",
+        "topic": "",
+        "qos": "2",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "a4f9146b0ef61071",
+        "x": 920,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "26e8f8d272d70890",
+        "type": "mqtt in",
+        "z": "b1bb3c14f652bb93",
+        "name": "Listen for status cmd ack",
+        "topic": "/+/down_link_ack",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "a4f9146b0ef61071",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 480,
+        "wires": [
+            [
+                "d515cc1b90a1ed1e"
+            ]
+        ]
+    },
+    {
+        "id": "d515cc1b90a1ed1e",
+        "type": "change",
+        "z": "b1bb3c14f652bb93",
+        "name": "",
+        "rules": [
+            {
+                "t": "move",
+                "p": "payload.id",
+                "pt": "msg",
+                "to": "payload.lock",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "\"/\" & $env('DEVICE_ID') & \"/down_link_ack\"",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 480,
+        "y": 480,
+        "wires": [
+            [
+                "79b424eb080e3318",
+                "5daabe241f178c4e"
+            ]
+        ]
+    },
+    {
+        "id": "5daabe241f178c4e",
+        "type": "mqtt out",
+        "z": "b1bb3c14f652bb93",
+        "name": "Forward command ack",
+        "topic": "",
+        "qos": "2",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "da929e315bae89fd",
+        "x": 740,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "71f576d34fad21f6",
+        "type": "debug",
+        "z": "b1bb3c14f652bb93",
+        "name": "Set lock msg",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 910,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "3c013e671d040442",
+        "type": "debug",
+        "z": "b1bb3c14f652bb93",
+        "name": "Status changed",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 420,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "79b424eb080e3318",
+        "type": "debug",
+        "z": "b1bb3c14f652bb93",
+        "name": "Forward cmd ack",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 730,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "77c8375138031e7a",
+        "type": "debug",
+        "z": "b1bb3c14f652bb93",
+        "name": "Backend msg",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "49e88da00614f566",
+        "type": "inject",
+        "z": "b1bb3c14f652bb93",
+        "name": "",
+        "props": [
+            {
+                "p": "action",
+                "v": "subscribe",
+                "vt": "str"
+            },
+            {
+                "p": "topic",
+                "v": "\"/\" & $env('DEVICE_ID') & \"/down_link\"",
+                "vt": "jsonata"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 340,
+        "wires": [
+            [
+                "595bc41865df3eba"
+            ]
+        ]
+    }
+]

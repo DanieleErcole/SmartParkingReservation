@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/booking.css">
+    <script src="https://kit.fontawesome.com/6de3b8484d.js" crossorigin="anonymous"></script>
+
+    <title>Booking - Smart Parking</title>
+  </head>
+
+  <body>
+    <nav class="relative flex flex-row bg-white w-full px-8 h-[62px] border-b-2 border-gray-300">
+        <header class="flex items-center"><h1 class="title-font text-xl">Smart Parking</h1></header>
+        <div class="md:flex flex-row h-full ml-20 hidden">
+            <a href="../pages/map.html" class="nav-link base-font">Map</a>
+            <a href="../pages/reservations.html" class="nav-link base-font">Reservations</a>
+        </div>
+
+        <div class="flex-row align-middle ml-auto text-sm base-font md:flex hidden">
+            <span id="user" class="flex items-center mr-4"></span>
+            <button id="logout" class="logout py-2 outline-0 duration-150 cursor-pointer text-zinc-600 hover:text-emerald-500">Logout</button>
+        </div>
+
+        <div class="absolute bg-white border-2 rounded-bl-lg border-gray-300 border-t-0 right-0 top-[60px] py-3 pt-0 flex flex-col z-40 hidden">
+            <a href="../pages/map.html" class="px-7 py-3 text-zinc-600 text-sm duration-150 hover:text-emerald-500">Map</a>
+            <a href="../pages/reservations.html" class="px-7 py-3 text-zinc-600 text-sm duration-150 hover:text-emerald-500">Reservations</a>
+            <button id="logout" class="logout px-7 py-3 text-sm outline-0 duration-150 cursor-pointer text-zinc-600 text-left hover:text-amber-500">Logout</button>
+        </div>
+
+        <button id="menu-toggle" class="absolute right-2 h-full flex md:hidden px-6 items-center text-zinc-600 cursor-pointer"><i class="fas fa-bars"></i></button>
+    </nav>
+    <main>
+        <form id="booking" class="w-full px-3 sm:w-md mx-auto mt-32">
+            <div class="flex flex-col bg-white w-full h-fit p-6 border rounded-lg border-gray-300 base-font">
+                <h2 id="park-name" class="title-font text-2xl mb-1"></h2>
+                <span class="base-font text-sm mb-5">Booking Information</span>
+
+                <div class="flex flex-col">
+                    <label for="plate" class="mb-1">Plate number:</label>
+                    <input maxlength="8" type="text" id="plate" name="plate" class="form-input form-focus w-full mb-3" required>
+                </div>
+                <div class="flex flex-col flex-wrap mb-3">
+                    <label class="mb-1">Duration:</label>
+
+                    <div class="flex flex-row items-center">
+                        <input class="form-input form-focus w-20 mr-2"
+                            type="number" id="hours" name="hours" min="0" max="24" value="1">
+                        <span class="mr-3">h</span>
+
+                        <input class="form-input form-focus w-20 mr-2"
+                                type="number" id="minutes" name="minutes" min="0" max="59" value="0">
+                        <span>mins</span>
+                    </div>
+                </div>
+                <div class="flex flex-row flex-wrap items-center">
+                    <label for="lock" class="mr-3">Slot:</label>
+                    <select id="lock" name="lock" class="w-fit form-input form-focus" required>
+                        <option value="">Select a slot</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-fit mt-4 px-6 py-2 self-end">Book Now</button>
+            </div>
+            <div id="message-container" class="relative flex flex-col w-full mt-3">
+                <div id="message-block" class="p-3 hidden">
+                    <button class="text-xl absolute top-0 right-0 h-fit w-fit px-2 cursor-pointer">&times;</button>
+                </div>
+            </div>
+        </form>
+    </main>
+    <script type="module" src="../js/navbar.js"></script>
+    <script type="module" src="../js/booking.js"></script>
+  </body>
+
+</html>

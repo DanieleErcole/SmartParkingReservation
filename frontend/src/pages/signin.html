@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <script src="https://kit.fontawesome.com/6de3b8484d.js" crossorigin="anonymous"></script>
+
+    <title>Sign in - Smart Parking</title>
+  </head>
+
+  <body>
+    <nav class="bg-white w-full px-8 py-4 border-b-2 border-gray-300">
+        <header class="flex items-center"><h1 class="title-font text-xl">Smart Parking</h1></header>
+    </nav>
+    <main>
+        <form id="signin" class="w-full h-fit px-3 sm:w-sm mx-auto mt-32">
+            <div class="flex flex-col bg-white w-full h-fit p-6 border rounded-lg border-gray-300 base-font">
+                <div class="flex flex-col">
+                    <label for="email" class="mb-1">Email:</label>
+                    <input type="text" id="email" name="email" class="form-input form-focus w-full mb-3" required />
+                </div>
+                <div class="flex flex-col">
+                    <label for="name" class="mb-1">Name:</label>
+                    <input type="text" id="name" name="name" class="form-input form-focus w-full mb-3" required />
+                </div>
+                <div class="flex flex-col">
+                    <label for="surname" class="mb-1">Surname:</label>
+                    <input type="text" id="surname" name="surname" class="form-input form-focus w-full mb-3" required />
+                </div>
+                <div class="flex flex-col">
+                    <label for="psw" class="mb-1">Password:</label>
+                    <input type="password" id="psw" name="psw" class="form-input form-focus w-full" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-fit mt-4 px-5 py-1 self-end">Sign in</button>
+            </div>
+            <a href="/index.html" class="mt-3 text-sm text-blue-400">Back to Login</a>
+            <div id="message-container" class="relative flex flex-col w-full mt-3">
+                <div id="message-block" class="p-3 hidden">
+                    <button class="text-xl absolute top-0 right-0 h-fit w-fit px-2 cursor-pointer">&times;</button>
+                </div>
+            </div>
+        </form>
+    </main>
+    <script type="module" src="../js/signin.js"></script>
+  </body>
+
+</html>

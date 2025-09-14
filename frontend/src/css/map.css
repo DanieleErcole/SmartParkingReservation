@@ -1,0 +1,7 @@
+#map-container{
+    height: calc(100vh - 62px);
+}
+
+.info-cont{
+    pointer-events: auto;
+}

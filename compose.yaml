@@ -1,0 +1,92 @@
+name: smart-parking
+
+services:
+  mosquitto1:
+    image: eclipse-mosquitto:latest
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+
+  gateway1:
+    build: ./gateway
+    environment:
+      DEVICE_ID: 1
+      BROKER_URL: "mqtt://mosquitto1:1883"
+    ports:
+      - "3001:1880"
+    depends_on:
+      - mosquitto1
+      - platform-mosquitto
+
+  locks1:
+    build: ./lock
+    environment:
+      NUM_COPIES: 2
+      BROKER_URL: "mqtt://mosquitto1:1883"
+    depends_on:
+      - gateway1
+
+  mosquitto2:
+    image: eclipse-mosquitto:latest
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+
+  gateway2:
+    build: ./gateway
+    environment:
+      DEVICE_ID: 2
+      BROKER_URL: "mqtt://mosquitto2:1883"
+    ports:
+      - "3002:1880"
+    depends_on:
+      - mosquitto2
+      - platform-mosquitto
+
+  locks2:
+    build: ./lock
+    environment:
+      NUM_COPIES: 2
+      BROKER_URL: "mqtt://mosquitto2:1883"
+    depends_on:
+      - gateway2
+
+  platform-mosquitto:
+    image: eclipse-mosquitto:latest
+    ports:
+      - "2000:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: "smartparking"
+      POSTGRES_PASSWORD: "abcde"
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./api/database.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  api:
+    build: ./api
+    ports:
+      - "4000:4000"
+    depends_on:
+      - db
+      - platform-mosquitto
+    environment:
+      PORT: "4000"
+      BROKER_URL: "mqtt://platform-mosquitto:1883"
+      DB_HOST: "db"
+      DB_PORT: "5432"
+      DB_NAME: "smartparking"
+      PSW: "abcde"
+      USER: "smartparking"
+      KEY_FILE: "./test.txt"
+
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+     

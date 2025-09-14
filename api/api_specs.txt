@@ -1,0 +1,161 @@
+Body mime: application/json
+
+accessToken -> session JWT token
+refreshToken -> rememberMe JWT login token
+
+[!!!] -> EVERY request is authenticated, except for /user/login, /user/refresh and /user POST
+
+[!!!] -> In EVERY error(if you get a error status code) there's a msg field (JSON)
+
+/user
+    GET -> get the authenticated user's information
+        Response body:
+            name: string,
+            surname: string,
+            email: string,
+        errors:
+            401 -> Unauthenticated
+            403 -> Invalid/Expired token
+    POST -> register a new user
+        Request body:
+            name: string,
+            surname: string,
+            email: string,
+            psw: string,
+        errors:
+            400 -> Invalid credentials
+            body:
+                cause: string
+
+/user/refresh
+    GET -> request a new access token
+        Request cookies:
+            refreshToken: string
+        Response body:
+            accessToken: string,
+        errors:
+            401 -> Unauthenticated
+            403 -> Invalid/Expired token
+
+/user/login
+    POST -> attempt to login with credentials
+        Request body:
+            {
+                email: string, 
+                psw: string, 
+                rememberMe: boolean
+            } 
+        Response body:
+            accessToken: string,
+        cookies:
+            refreshToken: string
+        errors:
+            400 -> Invalid credentials
+
+/user/logout
+    GET -> logs out the current user
+    errors:
+        401 -> Unauthenticated
+        403 -> Invalid/Expired token
+
+/parkinglots
+    GET -> get parking lots
+        Request query params:
+            upperLeftLat: double
+            upperLeftLong: double
+            bottomRightLat: double
+            bottomRightLong: double
+        Response body:
+            array of {
+                id: int,
+                park_name: string,
+                lat: double,
+                long: double,
+                open_time: time,
+                close_time: time,
+                fee: float,
+                is_open: boolean,
+                free_count: int
+            }
+        errors:
+            401 -> Unauthenticated
+            403 -> Invalid/Expired token
+
+/parkinglots/:id
+    GET -> get parking lot details
+        Response body:
+            park_name: string,
+            open_time: time,
+            close_time: time,
+            fee: float,
+            freeSlots: long[],
+        errors:
+            404 -> Parking lot not found
+            401 -> Unauthenticated
+            403 -> Invalid/Expired token
+
+/parkinglots/:id/locks/:lid
+    GET -> get lock status
+        Response body:
+            status: string
+        errors:
+            404 -> Lock not found
+            401 -> Unauthenticated
+            403 -> Invalid/Expired token
+                msg: string
+    POST -> update lock status
+        Request body:
+            status: string
+        errors:
+            400 -> Invalid ID supplied
+            401 -> Unauthenticated
+            422 -> Invalid status
+            403 -> Invalid/Expired token
+            504 -> Command execution timeout
+
+//TODO: search with query params
+/reservations
+    GET -> get the authenticated user's reservations
+        Response body:
+            res: array of {
+                id: int,
+                lock: int,
+                lot_id: int,
+                plate_n: string,
+                park_name: string,
+                start: date (string in json),
+                end: date (string in json),
+            }
+        errors:
+            401 -> Unauthenticated
+            403 -> Invalid/Expired token
+    POST -> create a new reservation for the authenticated user
+        Request body:
+            lotId: int,
+            lock: int,
+            plateN: string,
+            end: date (string in json),
+        errors:
+            400 -> Invalid input
+            401 -> Unauthenticated
+            403 -> Invalid/Expired token
+            500 -> Failed to reach lock
+
+// The user can edit a reservation only until after 10 minutes from the start date (immediately after the start date he can't edit the start)
+// and if the slot hasn't been already occupied
+/reservations/:rid
+    DELETE -> cancel a reservation for the authenticated user
+        errors:
+            400 -> Invalid ID supplied
+            401 -> Unauthenticated
+            403 -> Invalid/Expired token
+            422 -> Reservation already started/Past reservation
+    POST -> edit a reservation for the authenticated user
+        Request body: (at least 1 of the fields below)
+            plate_n: string,
+            end: date (string in json),
+        errors:
+            400 -> Invalid ID supplied/Invalid date
+            401 -> Unauthenticated
+            403 -> Invalid/Expired token
+            422 -> Reservation already started/ended

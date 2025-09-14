@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=Inter:wght@100..900&family=Roboto+Slab:wght@100..900&display=swap');
+
+:root{
+    --family: sans-serif, 'Inter';
+
+    --text-family: 'Inter', sans-serif;
+    --sub-family: 'Antonio', sans-serif;
+    --title-family: 'Roboto Slab', serif;
+
+    --bgnd: #fafafa;
+    --primary: #00bc7d;
+}
